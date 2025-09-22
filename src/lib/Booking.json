@@ -1,0 +1,99 @@
+{
+  "Room": [
+    {
+      "id": "1",
+      "roomId": "p101",
+      "roomName": "Phòng họp tầng 1",
+      "capacity": 10,
+      "status": "available"
+    },
+    {
+      "id": "e15a",
+      "roomId": "p102",
+      "roomName": "phòng họp",
+      "capacity": "20",
+      "status": "maintenance"
+    },
+    {
+      "id": "b1c3",
+      "roomId": "p103",
+      "roomName": "hoc",
+      "capacity": "12",
+      "status": "unavailable"
+    },
+    {
+      "id": "a933",
+      "roomId": "p104",
+      "roomName": "phong hop",
+      "capacity": "23",
+      "status": "available"
+    },
+    {
+      "id": "58da",
+      "roomId": "p105",
+      "roomName": "phongf hopj",
+      "capacity": "10",
+      "status": "available"
+    },
+    {
+      "id": "bcfa",
+      "roomId": "p106",
+      "roomName": "1",
+      "capacity": "1",
+      "status": "available"
+    },
+    {
+      "id": "98ec",
+      "roomId": "p107",
+      "roomName": "1",
+      "capacity": "1",
+      "status": "available"
+    },
+    {
+      "id": "56cb",
+      "roomId": "p108",
+      "roomName": "1",
+      "capacity": "1",
+      "status": "available"
+    },
+    {
+      "id": "8c20",
+      "roomId": "p109",
+      "roomName": "1",
+      "capacity": "1",
+      "status": "available"
+    }
+  ],
+  "User": [
+    {
+      "id": "20fd",
+      "userId": "u101",
+      "userName": "buichieu",
+      "passworld": "1234",
+      "fullName": "bu van chieu",
+      "telephone": "0123456567",
+      "email": "chieu09@gmai.com",
+      "address": "ha noi",
+      "phongban": "ke toan",
+      "role": "admin",
+      "status": "online",
+      "passworl": "s"
+    }
+  ],
+  "Booking": [
+    {
+      "bookingId": "p101",
+      "bookingName": "32",
+      "capacity": "34",
+      "status": "available",
+      "id": "67e7"
+    },
+    {
+      "bookingId": "p102",
+      "bookingName": "432",
+      "capacity": "42",
+      "status": "available",
+      "id": "9b96"
+    }
+  ]
+}

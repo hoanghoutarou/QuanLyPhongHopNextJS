@@ -57,6 +57,39 @@ export const navItems: NavItem[] = [
     shortcut: ['k', 'k'],
     isActive: false,
     items: [] // No child items
+  },
+  {
+    title: 'Manage Data',
+    url: 'dashboard/managedata/home', // Placeholder as there is no direct link for the parent
+    // icon: 'billing',
+    isActive: true,
+
+    items: [
+      {
+        title: 'Home',
+        url: '/dashboard/managedata/home',
+        // icon: 'userPen',
+        shortcut: ['m', 'm']
+      },
+      {
+        title: 'Users',
+        url: '/dashboard/managedata/user',
+        // icon: 'userPen',
+        shortcut: ['m', 'm']
+      },
+      {
+        title: 'Rooms',
+        shortcut: ['l', 'l'],
+        url: '/dashboard/managedata/room'
+        // icon: 'login'
+      },
+      {
+        title: 'Bookings',
+        shortcut: ['l', 'l'],
+        url: '/dashboard/managedata/booking'
+        // icon: 'login'
+      }
+    ]
   }
 ];
 
