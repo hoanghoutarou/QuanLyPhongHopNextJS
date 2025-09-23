@@ -1,0 +1,47 @@
+# ---------- build stage ----------
+FROM node:20-slim AS builder
+WORKDIR /app
+
+# cài tools hệ thống cần cho build native modules (sharp)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential python3 pkg-config libvips-dev git ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+# copy lockfile + package.json để tận dụng cache
+COPY package.json package-lock.json* ./
+
+# cài tất cả deps (bao gồm devDeps) để build
+RUN npm ci
+
+# copy toàn bộ source
+COPY . .
+
+# build project (sẽ tạo thư mục .next)
+RUN npm run build
+
+# ---------- production stage ----------
+FROM node:20-slim AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+
+# cài runtime libs cần thiết cho sharp (libvips)
+RUN apt-get update && apt-get install -y --no-install-recommends libvips42 ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+# copy build artifacts và public
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/public ./public
+
+# copy package files rồi chỉ cài production deps (nhỏ gọn hơn)
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+# tạo user không phải root (tùy chọn)
+RUN useradd --user-group --create-home --shell /bin/false appuser
+USER appuser
+
+EXPOSE 3000
+
+# chạy app
+CMD ["npm", "run", "start"]
