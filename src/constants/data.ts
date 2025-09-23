@@ -30,6 +30,11 @@ export const navItems: NavItem[] = [
     items: [] // No child items
   },
   {
+    title: 'Room',
+    url: '/dashboard/room',
+    icon: 'DoorOpen'
+  },
+  {
     title: 'Account',
     url: '#', // Placeholder as there is no direct link for the parent
     icon: 'billing',
