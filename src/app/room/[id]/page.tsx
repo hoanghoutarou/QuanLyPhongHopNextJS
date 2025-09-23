@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams } from 'next/navigation';
-import Button from 'react-bootstrap/Button'; // 👈 thêm dòng này
+import Button from 'react-bootstrap/Button';
 
 export default function RoomDetailPage() {
   const { id } = useParams();
